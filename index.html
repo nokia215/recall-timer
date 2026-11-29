@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>想起の練習タイマー</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./timer.js"></script>
+</head>
+<body>
+<main>
+<header><h1>想起の練習タイマー</h1><p>工程を順番に進め、切り替わるたびに音で知らせます。</p></header>
+<div class="layout">
+<section class="timer" aria-label="タイマー">
+<p id="phase" role="status">読み込み中</p>
+<div id="time" role="timer">00:00</div>
+<progress id="progress" max="1" value="0" aria-label="現在の工程の進捗"></progress>
+<p id="note"></p>
+<div class="controls"><button id="toggle" disabled>開始</button><button id="reset" disabled>リセット</button></div>
+<p id="audio" role="status"></p>
+</section>
+<section class="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">練習の設定</h2>
+<fieldset id="settings" disabled>
+<label for="templates">テンプレート</label>
+<select id="templates"></select>
+<p class="hint">工程の編集は今回の練習に適用されます。</p>
+<ol id="steps"></ol>
+<button type="button" id="add">＋ 工程を追加</button>
+</fieldset>
+</section>
+</div>
+</main>
+<template id="row">
+<li>
+<div class="fields">
+<label>工程名<input class="name" required></label>
+<label>分<input class="minutes" type="number" min="0" max="999" step="1" required></label>
+<label>秒<input class="seconds" type="number" min="0" max="59" step="1" required></label>
+</div>
+<div class="row-actions"><span class="row-note"></span><button type="button" class="up" aria-label="上に移動">↑</button><button type="button" class="down" aria-label="下に移動">↓</button><button type="button" class="remove">削除</button></div>
+</li>
+</template>
+</body>
+</html>
